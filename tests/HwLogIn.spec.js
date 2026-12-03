@@ -1,16 +1,16 @@
-import { test, expect } from '@playwright/test';
-import {Login} from '../src/pages/HwLogIn.page'
-import { YourFeedPage } from '../src/pages/yourfeed.page';
+import { test, expect } from '../src/helpers/fixtures/azfixture'
+//import {Login} from '../src/pages/HwLogIn.page'
+//import { YourFeedPage } from '../src/pages/yourfeed.page';
 
-test('Авторизация под своей учеткой ', async ({ page }) => {
+test('Авторизация под своей учеткой ', async ({ app }) => {
 
-const loginPage = new Login (page);
-const yourfeed = new YourFeedPage (page);
+//const loginPage = new Login (page);
+//const yourfeed = new YourFeedPage (page);
 
 
 
-await loginPage.open();
-await expect(yourfeed.getProfileName()).toContainText('Aza@mail.ru');
+await app.loginPage.open();
+await expect(app.yourfeed.getProfileName()).toContainText('Aza@mail.ru');
 
 
 });
